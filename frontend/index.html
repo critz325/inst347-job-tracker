@@ -1,1 +1,31 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Tracker</title>
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <header>
+    <strong>Job Tracker</strong>
+    <nav>
+      <a href="/jobs.html">Jobs</a>
+      <a href="/board.html">Board</a>
+      <a href="/upload.html">Upload</a>
+    </nav>
+    <span id="user-name"></span>
+    <a href="/.auth/logout">Log out</a>
+  </header>
+  <main style="padding: 16px">
+    <h1>Welcome</h1>
+    <p>Find jobs, save them to your board, and track every application in one place.</p>
+    <p><a href="/board.html">Go to my board →</a></p>
+  </main>
+  <script type="module">
+    import { showUserName } from "./api.js";
+    showUserName();
+  </script>
+</body>
+</html>
