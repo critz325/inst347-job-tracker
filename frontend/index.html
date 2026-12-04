@@ -1,110 +1,92 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Counter</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 560px; margin: 48px auto; padding: 0 16px; color: #1e1b2e; }
-    h1 { color: #6644a8; margin-bottom: 4px; }
-    .count { font-size: 72px; font-weight: 700; margin: 24px 0 8px; }
-    button { font-size: 20px; padding: 12px 28px; border: 0; border-radius: 8px; background: #6644a8; color: #fff; cursor: pointer; }
-    button:disabled { opacity: 0.5; cursor: default; }
-    .error { color: #c4514c; }
-    .small { color: #666; font-size: 14px; }
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job Tracker | Home</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <h1>Team Counter</h1>
-  <p class="small">Website version: <strong>1</strong></p>
 
-  <p class="count" id="count">…</p>
-  <button id="addButton" disabled>Add 1</button>
-  <p id="message" class="small"></p>
+    <!-- Application Header -->
+    <header class="app-header">
+        <div class="header-container">
 
-  <h2>Our team</h2>
-  <!-- Each teammate adds their own name here, then commits and pushes. -->
-  <ul>
-    <li>Steven, Vivian, Charlie</li>
-    <li>Jeffrey Navarro</li>
-    <li>Seun Adebanjo</li>
-  </ul>
+            <a href="index.html" class="app-name">
+                Job Tracker
+            </a>
 
-  <p class="small">API: <span id="apiShown">loading…</span> · API version: <span id="apiVersion">?</span></p>
+            <nav class="main-nav">
+                <a href="index.html" class="active">Home</a>
+                <a href="jobs.html">Jobs</a>
+                <a href="board.html">Board</a>
+                <a href="upload.html">Upload</a>
+            </nav>
 
-  <script>
-    let API_BASE = "";
+            <div class="user-info">
+                <span class="user-avatar">C</span>
+                <span class="user-name">Chucky Cheese</span>
+            </div>
 
-    const $ = (id) => document.getElementById(id);
+        </div>
+    </header>
 
-    function showError(text) {
-      $("message").textContent = text;
-      $("message").className = "error";
-    }
+    <!-- Homepage Content -->
+    <main class="page-container">
 
-    // Calls one function on the API and returns its JSON answer.
-    async function callApi(functionName, method) {
-      const url = API_BASE + "/" + functionName;
-      let response;
-      try {
-        response = await fetch(url, { method: method });
-      } catch (networkError) {
-        throw new Error("Could not reach the API at " + url +
-          ". Check the API_BASE setting on the Web App and CORS on the Function App.");
-      }
-      let data;
-      try {
-        data = await response.json();
-      } catch (notJson) {
-        throw new Error("Expected JSON from " + url + " but got something else (status " +
-          response.status + "). API_BASE must be your Function App's address ending in /api.");
-      }
-      if (!response.ok) {
-        throw new Error(data.error || ("The API answered with status " + response.status));
-      }
-      return data;
-    }
+        <section class="welcome-section">
+            <h1>Welcome to Job Tracker!</h1>
+            <p>
+                Keep track of your job applications, monitor your
+                progress, and manage your documents all in one place.
+            </p>
+        </section>
 
-    function show(data) {
-      $("count").textContent = data.count;
-      $("apiVersion").textContent = data.apiVersion;
-    }
+        <section class="dashboard-section">
 
-    async function start() {
-      // 1. Ask our own web server where the API lives (the API_BASE app setting).
-      try {
-        const config = await (await fetch("/config")).json();
-        API_BASE = (config.apiBase || "").replace(/\/+$/, "");
-      } catch (e) {
-        API_BASE = "";
-      }
-      $("apiShown").textContent = API_BASE || "(not set)";
-      if (!API_BASE) {
-        showError("API_BASE is not set. Add it to the Web App's app settings: your Function App's address ending in /api.");
-        return;
-      }
+            <h2>Your Workspace</h2>
 
-      // 2. Read the current count.
-      try {
-        show(await callApi("getCount", "GET"));
-        $("addButton").disabled = false;
-      } catch (error) {
-        showError(error.message);
-      }
-    }
+            <div class="dashboard-grid">
 
-    $("addButton").addEventListener("click", async () => {
-      $("addButton").disabled = true;
-      try {
-        show(await callApi("addOne", "POST"));
-        $("message").textContent = "";
-      } catch (error) {
-        showError(error.message);
-      }
-      $("addButton").disabled = false;
-    });
+                <!-- Jobs Card -->
+                <a href="jobs.html" class="dashboard-card">
+                    <div class="card-icon">💼</div>
+                    <h3>Jobs</h3>
+                    <p>
+                        View, add, and manage your job applications.
+                    </p>
+                    <span class="card-link">Go to Jobs →</span>
+                </a>
 
-    start();
-  </script>
+                <!-- Board Card -->
+                <a href="board.html" class="dashboard-card">
+                    <div class="card-icon">📋</div>
+                    <h3>Board</h3>
+                    <p>
+                        Visualize your applications and track
+                        their progress through different stages.
+                    </p>
+                    <span class="card-link">Go to Board →</span>
+                </a>
+
+                <!-- Upload Card -->
+                <a href="upload.html" class="dashboard-card">
+                    <div class="card-icon">📁</div>
+                    <h3>Upload</h3>
+                    <p>
+                        Upload and organize your resumes,
+                        cover letters, and other documents.
+                    </p>
+                    <span class="card-link">Go to Upload →</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
 </body>
 </html>
