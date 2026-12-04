@@ -47,4 +47,20 @@ function getContainer() {
   return containerPromise;
 }
 
-module.exports = { getContainer, COUNTER_ID };
+let postingsPromise = null;
+function getPostingsContainer() {
+  if (!postingsPromise) {
+    postingsPromise = (async () => {
+      const client = new CosmosClient(process.env.CosmosDBConnection);
+      const { database } = await client.databases.createIfNotExists({ id: DATABASE_NAME });
+      const { container } = await database.containers.createIfNotExists({
+        id: "jobpostings",
+        partitionKey: { paths: ["/id"] },
+      });
+      return container;
+    })().catch((e) => { postingsPromise = null; throw e; });
+  }
+  return postingsPromise;
+}
+
+module.exports = { getContainer, getPostingsContainer, COUNTER_ID };
