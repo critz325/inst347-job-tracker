@@ -198,56 +198,70 @@
             </p>
 
         </section>
+            <!-- Search Bar -->
+        <section class="job-search">
 
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by job title or company..."
+                aria-label="Search jobs"
+            >
+
+        </section>
+
+            <!-- Job Listings -->
+        <section class="jobs-section">
+
+            <div class="jobs-heading">
+                <h2>Available Jobs</h2>
+                <span id="jobCount">4 jobs found</span>
+            </div>
+
+            <div class="jobs-list" id="jobsList">
+
+                <!-- Your job cards go here -->
+
+            </div>
+
+            <p id="noResults" hidden>
+                No jobs match your search.
+            </p>
+
+        </section>
+        
     </main>
 
     <!-- Search and Filtering -->
     <script>
         const searchInput = document.getElementById("searchInput");
-        const locationFilter = document.getElementById("locationFilter");
-        const typeFilter = document.getElementById("typeFilter");
-
         const jobs = document.querySelectorAll(".job-card");
 
         function filterJobs() {
-            const search = searchInput.value.toLowerCase();
-            const location = locationFilter.value;
-            const type = typeFilter.value;
-
+            const search = searchInput.value.toLowerCase().trim();
             let visibleCount = 0;
 
             jobs.forEach(job => {
                 const title = job.dataset.title.toLowerCase();
                 const company = job.dataset.company.toLowerCase();
 
-                const matchesSearch =
+                const matches =
                     title.includes(search) ||
                     company.includes(search);
 
-                const matchesLocation =
-                    !location || job.dataset.location === location;
+                job.hidden = !matches;
 
-                const matchesType =
-                    !type || job.dataset.type === type;
-
-                const visible =
-                    matchesSearch && matchesLocation && matchesType;
-
-                job.hidden = !visible;
-
-                if (visible) visibleCount++;
+                if (matches) visibleCount++;
             });
 
             document.getElementById("jobCount").textContent =
-                visibleCount + (visibleCount === 1 ? " job found" : " jobs found");
+                `${visibleCount} jobs found`;
 
             document.getElementById("noResults").hidden =
                 visibleCount !== 0;
         }
 
         searchInput.addEventListener("input", filterJobs);
-        locationFilter.addEventListener("change", filterJobs);
-        typeFilter.addEventListener("change", filterJobs);
     </script>
 
 </body>
